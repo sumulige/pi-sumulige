@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
  * Obsidian -> Astro Content Collection 同步脚本
- * 原则：只读源 Vault，绝不修改 Obsidian 原稿；清洗本机路径；自动搬运并校验配图。
+ * 原则：只读源 Vault，绝不修改 Obsidian 原稿；清洗本机路径；自动搬运并转为高清 WebP 提速 LCP。
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import matter from 'gray-matter';
+import sharp from 'sharp';
 
 const ROOT = process.cwd();
 const CONFIG_PATH = path.join(ROOT, 'scripts/sync-config.json');
@@ -77,8 +78,8 @@ function findImageFile(rawRef, sourceDir, vaultRoot, imageAliases = {}) {
   return null;
 }
 
-function safeAssetFilename(filePath) {
-  const ext = path.extname(filePath).toLowerCase();
+function safeAssetFilename(filePath, targetExt) {
+  const ext = targetExt || path.extname(filePath).toLowerCase();
   const base = path
     .basename(filePath, path.extname(filePath))
     .replace(/[^a-zA-Z0-9_-]+/g, '-')
@@ -88,11 +89,33 @@ function safeAssetFilename(filePath) {
   return `img-${hash}${ext}`;
 }
 
-function transformMarkdown(rawBody, { slug, sourceDir, vaultRoot, imageAliases, slugByTitle, warnings }) {
+async function optimizeAndCopyImage(found, slug) {
+  const ext = path.extname(found).toLowerCase();
+  const rasterizable = ext === '.png' || ext === '.jpg' || ext === '.jpeg';
+  const safeName = safeAssetFilename(found, rasterizable ? '.webp' : ext);
+  const destDir = path.join(IMAGES_DIR, slug);
+  const destFile = path.join(destDir, safeName);
+
+  if (!DRY_RUN) {
+    fs.mkdirSync(destDir, { recursive: true });
+    if (rasterizable) {
+      await sharp(found)
+        .resize({ width: 1600, withoutEnlargement: true })
+        .webp({ quality: 86, effort: 5 })
+        .toFile(destFile);
+    } else {
+      fs.copyFileSync(found, destFile);
+    }
+  }
+  return { from: path.basename(found), to: `/images/posts/${slug}/${safeName}` };
+}
+
+async function transformMarkdown(rawBody, { slug, sourceDir, vaultRoot, imageAliases, slugByTitle, warnings }) {
   let body = stripLeadingH1(rawBody);
   const copiedImages = [];
+  const pending = [];
 
-  const copyAndRewriteImage = (ref, altText = '') => {
+  const registerImage = (ref, altText = '') => {
     if (/^https?:\/\//i.test(ref) || ref.startsWith('/images/')) {
       return `![${altText}](${ref})`;
     }
@@ -101,26 +124,22 @@ function transformMarkdown(rawBody, { slug, sourceDir, vaultRoot, imageAliases, 
       warnings.push(`[${slug}] Missing image asset: ${ref}`);
       return `![${altText || path.basename(ref)}](${ref})`;
     }
-    const safeName = safeAssetFilename(found);
-    const destDir = path.join(IMAGES_DIR, slug);
-    const destFile = path.join(destDir, safeName);
-    if (!DRY_RUN) {
-      fs.mkdirSync(destDir, { recursive: true });
-      fs.copyFileSync(found, destFile);
-    }
-    copiedImages.push({ from: path.basename(found), to: `/images/posts/${slug}/${safeName}` });
+    const ext = path.extname(found).toLowerCase();
+    const rasterizable = ext === '.png' || ext === '.jpg' || ext === '.jpeg';
+    const safeName = safeAssetFilename(found, rasterizable ? '.webp' : ext);
+    pending.push({ found, slug });
     return `![${altText || path.basename(safeName, path.extname(safeName))}](/images/posts/${slug}/${safeName})`;
   };
 
   // 1. Obsidian image embeds ![[file.png|alt]]
   body = body.replace(/!\[\[([^\]]+)\]\]/g, (_, inner) => {
     const [target, alt] = inner.split('|').map((s) => s.trim());
-    return copyAndRewriteImage(target, alt || '');
+    return registerImage(target, alt || '');
   });
 
   // 2. Standard markdown images ![alt](path "optional title")
   body = body.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (_, alt, ref) => {
-    return copyAndRewriteImage(ref, alt);
+    return registerImage(ref, alt);
   });
 
   // 3. Obsidian wikilinks [[Target|Label]] or [[Target]]
@@ -137,6 +156,13 @@ function transformMarkdown(rawBody, { slug, sourceDir, vaultRoot, imageAliases, 
 
   // 4. Strip accidental local file:// links to prevent private host path leakage
   body = body.replace(/\[([^\]]+)\]\(file:\/\/\/[^)]+\)/g, '$1');
+
+  const seen = new Set();
+  for (const job of pending) {
+    if (seen.has(job.found)) continue;
+    seen.add(job.found);
+    copiedImages.push(await optimizeAndCopyImage(job.found, job.slug));
+  }
 
   return { body, copiedImages };
 }
@@ -188,9 +214,9 @@ function scanPublishFlaggedNotes(dirs, publishKey, existingSources) {
   return discovered;
 }
 
-function main() {
+async function main() {
   if (!fs.existsSync(CONFIG_PATH)) {
-    console.error(`Missing config: ${CONFIG_PATH}`);
+    console.error(`Missing config: ${CONFIG_PATH} (copy from scripts/sync-config.example.json)`);
     process.exit(1);
   }
   const config = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
@@ -209,6 +235,7 @@ function main() {
   }
 
   if (!DRY_RUN) {
+    fs.rmSync(IMAGES_DIR, { recursive: true, force: true });
     fs.mkdirSync(POSTS_DIR, { recursive: true });
     fs.mkdirSync(IMAGES_DIR, { recursive: true });
   }
@@ -230,7 +257,7 @@ function main() {
     const parsed = matter(raw);
     const sourceDir = path.dirname(item.source);
 
-    const { body, copiedImages } = transformMarkdown(parsed.content, {
+    const { body, copiedImages } = await transformMarkdown(parsed.content, {
       slug: item.slug,
       sourceDir,
       vaultRoot: config.obsidianVault,
@@ -292,4 +319,7 @@ function main() {
   console.log(JSON.stringify(manifest, null, 2));
 }
 
-main();
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

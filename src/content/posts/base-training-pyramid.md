@@ -58,7 +58,7 @@ canonicalSource: obsidian
 
 而实际的精英训练数据讲述的是另一个故事。
 
-![图1：赛季强度分布的周期化演变——从基础期的金字塔型到比赛期的极化型](/images/posts/base-training-pyramid/figure1_periodization.png)
+![图1：赛季强度分布的周期化演变——从基础期的金字塔型到比赛期的极化型](/images/posts/base-training-pyramid/figure1_periodization.webp)
 
 Stöggl 和 Sperlich（2015）的系统综述发现，精英耐力运动员的赛季强度分布通常呈现一个**动态演变**的模式：赛季初期以金字塔型为主（大量 Zone 1/2 + 中等量阈值训练 + 少量高强度），随着赛季推进，逐渐向极化型过渡（大量 Zone 1 + 少量 Zone 2 + 较多 Zone 3）[A 级 · 系统综述]。
 
@@ -73,7 +73,7 @@ Stöggl 和 Sperlich（2015）的系统综述发现，精英耐力运动员的�
 
 如果把基础期的训练目标拆解成一个金字塔，从底向上分别是四个层次：
 
-![图2：基础期适应金字塔——四层能力的优先级结构](/images/posts/base-training-pyramid/figure2_adaptation_pyramid.png)
+![图2：基础期适应金字塔——四层能力的优先级结构](/images/posts/base-training-pyramid/figure2_adaptation_pyramid.webp)
 
 ### 第一层：有氧氧化能力（Zone 2 / 代谢训练）
 
@@ -136,7 +136,7 @@ Kristoffersen 的方向不同——他研究的是低踏频训练和最大力量
 
 然而，当涉及低踏频训练（也就是所谓的「扭矩训练」）时，结果并不支持它作为力量训练的替代品。Kristoffersen 在 2014 年的一项研究中发现，以 40rpm 踏频进行中等强度间歇训练 12 周，对有氧能力、功率输出和骑行效率**没有产生显著优于自选踏频训练的改善** [A 级 · RCT]。
 
-![图3：基础期效率因子（EF）的典型进展轨迹——在 IF 稳定的前提下，相同心率输出更多功率](/images/posts/base-training-pyramid/image.png)
+![图3：基础期效率因子（EF）的典型进展轨迹——在 IF 稳定的前提下，相同心率输出更多功率](/images/posts/base-training-pyramid/image.webp)
 
 ### 关于「扭矩训练」的科学现实
 

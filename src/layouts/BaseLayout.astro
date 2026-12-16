@@ -127,7 +127,8 @@ const ldBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         );
         if (mermaidBlocks.length > 0) {
           try {
-            const { default: mermaid } = await import('mermaid');
+            const mermaidUrl = 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+            const { default: mermaid } = await import(/* @vite-ignore */ mermaidUrl);
             mermaid.initialize({
               startOnLoad: false,
               theme: 'base',

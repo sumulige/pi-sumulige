@@ -57,7 +57,7 @@ canonicalSource: obsidian
 
 举一个具体的例子。一位 50 岁的资深铁人三项选手，从 20 岁开始接受系统耐力训练，LTHR 可能仍然在 180 bpm 以上。同年龄段的一位刚开始跑步两年的爱好者，LTHR 可能只有 150 bpm。差了 30 bpm，但这不是"心脏好坏"的差距——这是心脏在 30 年高强度刺激下产生的结构性适应，本质上是不可逆的"生理印记"。
 
-![图1：不同训练水平的乳酸阈值心率与MHR占比对比](/images/posts/lactate-threshold-heart-rate/figure1_lthr_comparison.png)
+![图1：不同训练水平的乳酸阈值心率与MHR占比对比](/images/posts/lactate-threshold-heart-rate/figure1_lthr_comparison.webp)
 
 > **图 1 Take-home**：LTHR 的绝对值跨度很大（148–190 bpm），但真正拉开差距的是 MHR 占比——精英选手把阈值推到了最大心率的 94%，未训练者只到 65%。
 
@@ -80,7 +80,7 @@ canonicalSource: obsidian
 | 资深耐力选手 | 85–92% | 有氧引擎充分开发，阈值训练进入精细化阶段 |
 | 精英 / 职业 | 90–95% | 接近生理上限，竞技提升需要更精密的周期化 |
 
-![图4：LTHR占MHR百分比与阈值功率输出的关系](/images/posts/lactate-threshold-heart-rate/figure4_lthr_power_scatter.png)
+![图4：LTHR占MHR百分比与阈值功率输出的关系](/images/posts/lactate-threshold-heart-rate/figure4_lthr_power_scatter.webp)
 
 > **图 4 Take-home**：LTHR%MHR 与阈值功率呈强正相关——有氧系统开发得越充分（百分比越高），在阈值强度下的输出也越高。这不是巧合，是训练适应的直接体现。
 
@@ -90,7 +90,7 @@ canonicalSource: obsidian
 
 判断体能是否在提升，最直观的方式是：**在 LTHR 不变甚至略降的情况下，阈值功率或配速在提升**。这说明你的身体在相同的代谢压力下，能输出更多的机械功——代谢经济性提高了。
 
-![图2：24周系统训练中LTHR与对应配速的变化趋势](/images/posts/lactate-threshold-heart-rate/figure2_lthr_pace_trend.png)
+![图2：24周系统训练中LTHR与对应配速的变化趋势](/images/posts/lactate-threshold-heart-rate/figure2_lthr_pace_trend.webp)
 
 > **图 2 Take-home**：24 周训练后，LTHR 仅上升了 4 bpm（168→172），但对应配速快了 42 秒/km（5:00→4:18）。心率几乎不变，配速大幅提升——这才是训练成功的标志。
 
@@ -110,7 +110,7 @@ canonicalSource: obsidian
 
 结果：在更高的心率下，乳酸产生和清除仍然能维持平衡 → LTHR 上移。
 
-![图5：乳酸穿梭机制示意图](/images/posts/lactate-threshold-heart-rate/figure5_lactate_shuttle.png)
+![图5：乳酸穿梭机制示意图](/images/posts/lactate-threshold-heart-rate/figure5_lactate_shuttle.webp)
 
 > **图 5 Take-home**：乳酸不是"废物"，而是在肌肉、心脏、大脑之间穿梭的能量货币。训练的核心适应之一就是强化这条穿梭通路。这是 George Brooks 乳酸穿梭理论的核心 [Polar / Brooks, 2024]。
 
@@ -145,7 +145,7 @@ canonicalSource: obsidian
 
 确定了你的 LTHR 之后，基于它的百分比来划分训练区间比基于最大心率更精准——因为 LTHR 直接反映代谢状态，而 MHR 只反映心脏的机械极限。
 
-![图3：基于LTHR的五区间训练模型](/images/posts/lactate-threshold-heart-rate/figure3_zone_model.png)
+![图3：基于LTHR的五区间训练模型](/images/posts/lactate-threshold-heart-rate/figure3_zone_model.webp)
 
 > **图 3 Take-home**：五区间模型的分界线全部基于 LTHR 百分比。Zone 2（75–85% LTHR）是有氧基础的核心区间；Zone 4（95–105% LTHR）是直接推高阈值的关键区间。
 

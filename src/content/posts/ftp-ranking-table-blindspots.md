@@ -292,7 +292,7 @@ De Pauw 等人（2013）在 _Sports Medicine_ 上发表了一篇自行车手训�
 
 因为 De Pauw 说的不是"你的 W/kg 属于什么水平"，而是——**W/kg 只是五个维度中的一个，单独拿出来用，会给你一个扭曲的自我认知。**
 
-![骑行能力分级 · Cycling Performance Tiers](/images/posts/ftp-ranking-table-blindspots/02_data.png)
+![骑行能力分级 · Cycling Performance Tiers](/images/posts/ftp-ranking-table-blindspots/02_data.webp)
 
 ---
 

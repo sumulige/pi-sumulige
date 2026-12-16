@@ -30,7 +30,7 @@ canonicalSource: obsidian
 
 ### 第 1 层：分发与加载（OpenSkills 生态）
 
-![AI-research-SKILLs 安装与加载流程](/images/posts/ai-research-skills-deep-dive/figure1_skills_install.png)
+![AI-research-SKILLs 安装与加载流程](/images/posts/ai-research-skills-deep-dive/figure1_skills_install.webp)
 
 - **安装命令**：`npx openskills install zechenzhangAGI/AI-research-SKILLs`
 - **落盘位置**：项目内 `.claude/skills/<skill-name>/`
@@ -190,7 +190,7 @@ dependencies: []
 
 #### 推荐方案：组合使用 3 个 Skill 的"三阶火箭"流程
 
-![推荐方案：三阶火箭流程](/images/posts/ai-research-skills-deep-dive/figure2_three_stage_rocket.png)
+![推荐方案：三阶火箭流程](/images/posts/ai-research-skills-deep-dive/figure2_three_stage_rocket.webp)
 
 **阶段 1 – 选题与深度切入（creative-thinking）**
 

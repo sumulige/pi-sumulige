@@ -28,7 +28,6 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "katex": "^0.19.1",
-    "mermaid": "^12.4.1",
     "rehype-katex": "^7.0.1",
     "remark-cjk-friendly": "^2.3.5",
     "remark-math": "^6.0.0",
@@ -41,6 +40,7 @@
     "fast-xml-parser": "^5.2.5",
     "gray-matter": "^4.0.3",
     "marked": "^18.4.2",
+    "sharp": "^0.35.6",
     "turndown": "^7.2.5",
     "typescript": "^5.9.3",
     "wrangler": "^4.174.0"

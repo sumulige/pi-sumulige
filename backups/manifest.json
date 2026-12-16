@@ -1,43 +1,43 @@
 {
-  "createdAt": "2026-12-16T16:49:49.877Z",
-  "archive": "backups/pi-sumulige-backup-20261216T164949Z.zip",
+  "createdAt": "2026-12-16T17:06:27.479Z",
+  "archive": "backups/pi-sumulige-backup-20261216T170627Z.zip",
   "totalFiles": 49,
-  "totalBytes": 8403021,
+  "totalBytes": 1745824,
   "files": [
     {
       "path": "src/content/posts/ai-research-skills-deep-dive.md",
-      "bytes": 12723,
-      "sha256": "bbfe0782595d53f8"
+      "bytes": 12725,
+      "sha256": "c987ae11e0c4c66f"
     },
     {
       "path": "src/content/posts/base-training-pyramid.md",
-      "bytes": 27044,
-      "sha256": "b555ad205f035797"
+      "bytes": 27047,
+      "sha256": "60731112475a1f7d"
     },
     {
       "path": "src/content/posts/carbohydrate-and-fatigue-evidence.md",
-      "bytes": 20030,
-      "sha256": "e777edc87d040372"
+      "bytes": 20032,
+      "sha256": "b485d50630772163"
     },
     {
       "path": "src/content/posts/durability-four-constructs.md",
-      "bytes": 39588,
-      "sha256": "fab11db09b4ee0ff"
+      "bytes": 39593,
+      "sha256": "6f3230ef6f3b9687"
     },
     {
       "path": "src/content/posts/ftp-ranking-table-blindspots.md",
-      "bytes": 9615,
-      "sha256": "9d73eb2eba2cd12c"
+      "bytes": 9616,
+      "sha256": "30022bd406068732"
     },
     {
       "path": "src/content/posts/lactate-threshold-heart-rate.md",
-      "bytes": 19853,
-      "sha256": "fab6c44fcfd8c150"
+      "bytes": 19858,
+      "sha256": "3170c8166411ea7e"
     },
     {
       "path": "src/content/posts/power-meter-revolution.md",
-      "bytes": 15370,
-      "sha256": "3b0d9aaadfabfde6"
+      "bytes": 15373,
+      "sha256": "a6c0b804299e09c9"
     },
     {
       "path": "src/content/posts/robot-learning-engineer-from-first-principles.md",
@@ -45,184 +45,184 @@
       "sha256": "593f3c03994967b4"
     },
     {
-      "path": "public/images/posts/ai-research-skills-deep-dive/figure1_skills_install.png",
-      "bytes": 23671,
-      "sha256": "d703de5c89c1ca60"
+      "path": "public/images/posts/ai-research-skills-deep-dive/figure1_skills_install.webp",
+      "bytes": 13748,
+      "sha256": "11a265ccbf49431f"
     },
     {
-      "path": "public/images/posts/ai-research-skills-deep-dive/figure2_three_stage_rocket.png",
-      "bytes": 53014,
-      "sha256": "51e971137335ee37"
+      "path": "public/images/posts/ai-research-skills-deep-dive/figure2_three_stage_rocket.webp",
+      "bytes": 35046,
+      "sha256": "975cbf8c52614dd6"
     },
     {
-      "path": "public/images/posts/base-training-pyramid/figure1_periodization.png",
-      "bytes": 1444750,
-      "sha256": "e64c3d1c4e81177b"
+      "path": "public/images/posts/base-training-pyramid/figure1_periodization.webp",
+      "bytes": 73244,
+      "sha256": "704b63a9d1358624"
     },
     {
-      "path": "public/images/posts/base-training-pyramid/figure2_adaptation_pyramid.png",
-      "bytes": 1675936,
-      "sha256": "883a6fe73031d7f4"
+      "path": "public/images/posts/base-training-pyramid/figure2_adaptation_pyramid.webp",
+      "bytes": 161252,
+      "sha256": "411b44e51ed370ee"
     },
     {
-      "path": "public/images/posts/base-training-pyramid/image.png",
-      "bytes": 1048688,
-      "sha256": "5069bf6f5720e76f"
+      "path": "public/images/posts/base-training-pyramid/image.webp",
+      "bytes": 59346,
+      "sha256": "fffd135ba613893f"
     },
     {
-      "path": "public/images/posts/carbohydrate-and-fatigue-evidence/figure1_central_governor.png",
-      "bytes": 180581,
-      "sha256": "09745930c9f4e0a4"
+      "path": "public/images/posts/carbohydrate-and-fatigue-evidence/figure1_central_governor.webp",
+      "bytes": 56324,
+      "sha256": "7038b6960d89cede"
     },
     {
-      "path": "public/images/posts/carbohydrate-and-fatigue-evidence/figure2_carb_paradox.png",
-      "bytes": 150089,
-      "sha256": "78ebdc01078ac9e7"
+      "path": "public/images/posts/carbohydrate-and-fatigue-evidence/figure2_carb_paradox.webp",
+      "bytes": 46222,
+      "sha256": "dcaa4adf0e23748e"
     },
     {
-      "path": "public/images/posts/durability-four-constructs/figure1_four_constructs_zh.png",
-      "bytes": 261009,
-      "sha256": "03dec8684f888cd3"
+      "path": "public/images/posts/durability-four-constructs/figure1_four_constructs_zh.webp",
+      "bytes": 56144,
+      "sha256": "5f312f9ec3f80d69"
     },
     {
-      "path": "public/images/posts/durability-four-constructs/figure2_fatigability_decline_bar.png",
-      "bytes": 167254,
-      "sha256": "49cbfbdbc2dfa99f"
+      "path": "public/images/posts/durability-four-constructs/figure2_fatigability_decline_bar.webp",
+      "bytes": 36166,
+      "sha256": "3ccd4c91b25f3ade"
     },
     {
-      "path": "public/images/posts/durability-four-constructs/figure3_durability_protocol_timeline.png",
-      "bytes": 130343,
-      "sha256": "689c6ac548cf1cf0"
+      "path": "public/images/posts/durability-four-constructs/figure3_durability_protocol_timeline.webp",
+      "bytes": 23074,
+      "sha256": "38e6622e6fe2aa85"
     },
     {
-      "path": "public/images/posts/durability-four-constructs/figure4_athlete_phenotype_radar.png",
-      "bytes": 476286,
-      "sha256": "45c801e90d50a893"
+      "path": "public/images/posts/durability-four-constructs/figure4_athlete_phenotype_radar.webp",
+      "bytes": 84610,
+      "sha256": "e38bd76ab62af5dd"
     },
     {
-      "path": "public/images/posts/durability-four-constructs/figure5_marathon_decoupling_bar.png",
-      "bytes": 182455,
-      "sha256": "b24f886155e55d69"
+      "path": "public/images/posts/durability-four-constructs/figure5_marathon_decoupling_bar.webp",
+      "bytes": 38854,
+      "sha256": "852734d34f9dd6da"
     },
     {
-      "path": "public/images/posts/ftp-ranking-table-blindspots/02_data.png",
-      "bytes": 445777,
-      "sha256": "fc5b6a15e954ed47"
+      "path": "public/images/posts/ftp-ranking-table-blindspots/02_data.webp",
+      "bytes": 28236,
+      "sha256": "241cb9da9e5df0bb"
     },
     {
-      "path": "public/images/posts/lactate-threshold-heart-rate/figure1_lthr_comparison.png",
-      "bytes": 132525,
-      "sha256": "cb5b55f9fc4a1f4c"
+      "path": "public/images/posts/lactate-threshold-heart-rate/figure1_lthr_comparison.webp",
+      "bytes": 29068,
+      "sha256": "cbc0b243c71c29dd"
     },
     {
-      "path": "public/images/posts/lactate-threshold-heart-rate/figure2_lthr_pace_trend.png",
-      "bytes": 134434,
-      "sha256": "637c55c09daaa878"
+      "path": "public/images/posts/lactate-threshold-heart-rate/figure2_lthr_pace_trend.webp",
+      "bytes": 29344,
+      "sha256": "9c7002372c13a744"
     },
     {
-      "path": "public/images/posts/lactate-threshold-heart-rate/figure3_zone_model.png",
-      "bytes": 119261,
-      "sha256": "0ff1f7a62d670c71"
+      "path": "public/images/posts/lactate-threshold-heart-rate/figure3_zone_model.webp",
+      "bytes": 30256,
+      "sha256": "168c94eff5ff8d36"
     },
     {
-      "path": "public/images/posts/lactate-threshold-heart-rate/figure4_lthr_power_scatter.png",
-      "bytes": 136446,
-      "sha256": "2054bf2a78e10cf6"
+      "path": "public/images/posts/lactate-threshold-heart-rate/figure4_lthr_power_scatter.webp",
+      "bytes": 33114,
+      "sha256": "a853d3ee23f7bd39"
     },
     {
-      "path": "public/images/posts/lactate-threshold-heart-rate/figure5_lactate_shuttle.png",
-      "bytes": 518750,
-      "sha256": "58aae7bfe25f71c2"
+      "path": "public/images/posts/lactate-threshold-heart-rate/figure5_lactate_shuttle.webp",
+      "bytes": 67320,
+      "sha256": "aec5a0a7b4d35a56"
     },
     {
-      "path": "public/images/posts/power-meter-revolution/figure1_demand_profiles.png",
-      "bytes": 97878,
-      "sha256": "d5f70acf53944103"
+      "path": "public/images/posts/power-meter-revolution/figure1_demand_profiles.webp",
+      "bytes": 30004,
+      "sha256": "59ac8a9cbd1d7cab"
     },
     {
-      "path": "public/images/posts/power-meter-revolution/figure2_adaptation_gap.png",
-      "bytes": 135633,
-      "sha256": "bc279b8ee7115310"
+      "path": "public/images/posts/power-meter-revolution/figure2_adaptation_gap.webp",
+      "bytes": 35780,
+      "sha256": "abf73d2d08cf6f1f"
     },
     {
-      "path": "public/images/posts/power-meter-revolution/figure3_power_duration.png",
-      "bytes": 156938,
-      "sha256": "460449d5e0ae12e6"
+      "path": "public/images/posts/power-meter-revolution/figure3_power_duration.webp",
+      "bytes": 47306,
+      "sha256": "247d51f6ef82b7b2"
     },
     {
       "path": "exports/substack/ai-research-skills-deep-dive.html",
-      "bytes": 13987,
-      "sha256": "2ede4a42d4c16b46"
+      "bytes": 13989,
+      "sha256": "1ca723586469c7b5"
     },
     {
       "path": "exports/substack/ai-research-skills-deep-dive.md",
-      "bytes": 12622,
-      "sha256": "eccab6b345757095"
+      "bytes": 12624,
+      "sha256": "80f326959dc31db2"
     },
     {
       "path": "exports/substack/base-training-pyramid.html",
-      "bytes": 29410,
-      "sha256": "e371dff7db5959a5"
+      "bytes": 29413,
+      "sha256": "114da903270bfc0c"
     },
     {
       "path": "exports/substack/base-training-pyramid.md",
-      "bytes": 26952,
-      "sha256": "7bd64910eeb9f95c"
+      "bytes": 26955,
+      "sha256": "224de39146acee9d"
     },
     {
       "path": "exports/substack/carbohydrate-and-fatigue-evidence.html",
-      "bytes": 22356,
-      "sha256": "65f1b2c5be2c1140"
+      "bytes": 22358,
+      "sha256": "98e439e6ec72da1a"
     },
     {
       "path": "exports/substack/carbohydrate-and-fatigue-evidence.md",
-      "bytes": 19927,
-      "sha256": "7d6470f0f3168623"
+      "bytes": 19929,
+      "sha256": "e89ee3d531277fc5"
     },
     {
       "path": "exports/substack/durability-four-constructs.html",
-      "bytes": 44777,
-      "sha256": "f29326e3f6f20c0b"
+      "bytes": 44782,
+      "sha256": "2114f945a5e1c589"
     },
     {
       "path": "exports/substack/durability-four-constructs.md",
-      "bytes": 39269,
-      "sha256": "eb3d83365ac10ffe"
+      "bytes": 39274,
+      "sha256": "e23db1217860fb62"
     },
     {
       "path": "exports/substack/ftp-ranking-table-blindspots.html",
-      "bytes": 8579,
-      "sha256": "441ba23730c52f03"
+      "bytes": 8580,
+      "sha256": "f2901adfc33e388a"
     },
     {
       "path": "exports/substack/ftp-ranking-table-blindspots.md",
-      "bytes": 7038,
-      "sha256": "77c77503657a2a55"
+      "bytes": 7039,
+      "sha256": "172a37de54d53148"
     },
     {
       "path": "exports/substack/index.json",
       "bytes": 3185,
-      "sha256": "1f86f2172c3d60bd"
+      "sha256": "fd95559f9e905d80"
     },
     {
       "path": "exports/substack/lactate-threshold-heart-rate.html",
-      "bytes": 22791,
-      "sha256": "db403bb7f9ad93f1"
+      "bytes": 22796,
+      "sha256": "21ad8ccfaf0f91f5"
     },
     {
       "path": "exports/substack/lactate-threshold-heart-rate.md",
-      "bytes": 19816,
-      "sha256": "4660a9f58d3e6f35"
+      "bytes": 19821,
+      "sha256": "9b9aa4fede3fe5a0"
     },
     {
       "path": "exports/substack/power-meter-revolution.html",
-      "bytes": 18031,
-      "sha256": "3a6c87062dad82d9"
+      "bytes": 18034,
+      "sha256": "494143d8451292bb"
     },
     {
       "path": "exports/substack/power-meter-revolution.md",
-      "bytes": 15280,
-      "sha256": "0f7b6b7995e9e51c"
+      "bytes": 15283,
+      "sha256": "ef3a3143fe176464"
     },
     {
       "path": "exports/substack/robot-learning-engineer-from-first-principles.html",

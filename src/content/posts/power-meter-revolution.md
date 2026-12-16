@@ -46,7 +46,7 @@ canonicalSource: obsidian
 
 功率计广泛应用最直接的成果是对各自行车项目比赛需求的系统化表征。在此之前，教练依赖主观的赛后报告和事后心率分析；现在，功率数据提供了每种比赛类型在生理层面所要求的客观"影像"。
 
-![图 1：各自行车项目比赛需求画像](/images/posts/power-meter-revolution/figure1_demand_profiles.png)
+![图 1：各自行车项目比赛需求画像](/images/posts/power-meter-revolution/figure1_demand_profiles.webp)
 
 > **图 1**：功率计数据实现了各自行车项目比赛需求的系统画像。XCO以高变异性和反复冲刺为特征，个人计时赛要求接近FTP的持续输出，各项目需要截然不同的训练策略。
 
@@ -72,7 +72,7 @@ canonicalSource: obsidian
 
 > **表 1**：适应验证鸿沟。教练开出训练处方期望产生特定的生理适应，但只能通过功率和心率指标验证结果，永远无法直接验证适应本身。
 
-![图 2：适应验证鸿沟 — 教练的认识论困境](/images/posts/power-meter-revolution/figure2_adaptation_gap.png)
+![图 2：适应验证鸿沟 — 教练的认识论困境](/images/posts/power-meter-revolution/figure2_adaptation_gap.webp)
 
 > **图 2**：训练刺激（左）通过生理学"黑箱"（中）产生适应，但教练只能观测到功率和心率输出变化（右），无法直接验证中间的生理机制。
 
@@ -96,7 +96,7 @@ Sola 展示了一个来自其当前执教名单的典型案例：
 > - **FRC（功能储备容量）**：极低
 > - **观察到的问题**：在山地赛段中，该运动员以接近FTP的功率持续输出。然而，当对手发起两次30秒的超FTP进攻时，他无法回应，被拉爆。
 
-![图 3：精英爬坡手功率-时长曲线 — 优势与限制因素分析](/images/posts/power-meter-revolution/figure3_power_duration.png)
+![图 3：精英爬坡手功率-时长曲线 — 优势与限制因素分析](/images/posts/power-meter-revolution/figure3_power_duration.webp)
 
 > **图 3**：红色实线为案例运动员（FTP 6.2 W/kg），蓝色虚线为竞争对手。粉色区域标注关键弱点区间（5s–60s），蓝色区域为优势区间（5min+）。尽管长时间输出超越对手，30秒内的巨大差距意味着无法应对战术冲刺。
 

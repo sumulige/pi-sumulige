@@ -74,7 +74,7 @@ canonicalSource: obsidian
 一旦大脑下丘脑检测到血糖浓度低于初始水平（哪怕你主观上还没觉得饿），**“中央控制器（Central Governor）”**就会被触发。大脑会强行减少对骨骼肌的运动神经元招募（SMMUR）。
 **你的肌肉还有劲，但你的大脑不让它们收缩了。** 疲劳，是大脑为了防止自身陷入致命性低血糖而采取的强制“断电”保护措施。
 
-![图 1：传统糖原耗尽模型 vs 中央控制器模型](/images/posts/carbohydrate-and-fatigue-evidence/figure1_central_governor.png)
+![图 1：传统糖原耗尽模型 vs 中央控制器模型](/images/posts/carbohydrate-and-fatigue-evidence/figure1_central_governor.webp)
 
 ### 真相三：补给 10 克和 100 克效果一样？补糖的本质是“骗过大脑”
 
@@ -95,7 +95,7 @@ canonicalSource: obsidian
 
 数据证明：与每小时滴注 25 克葡萄糖相比，每小时吃 120 克葡萄糖的运动员，不仅脂肪燃烧率下降了 70%，其**肌肉糖原的消耗量反而增加了近 30%**！你为了“节省（Spare）”肌肉糖原而吃下的海量能量胶，结果却是让肌肉糖原烧得更快。
 
-![图 2：高糖补给的能量悖论（吃糖越多，自身糖原烧得越快）](/images/posts/carbohydrate-and-fatigue-evidence/figure2_carb_paradox.png)
+![图 2：高糖补给的能量悖论（吃糖越多，自身糖原烧得越快）](/images/posts/carbohydrate-and-fatigue-evidence/figure2_carb_paradox.webp)
 
 ## 你到底该怎么补给？
 

@@ -107,7 +107,7 @@ Jones（2023）把「生理韧性」推为第四维度，方向是对的。但 M
 
 功率计擅长纵向追踪：同一运动员 8 周后 5 min 预负荷衰减是否缩小。它不擅长直接测量 VO₂max、毛细血管密度、糖原浓度。四构念里，**疲劳性**和**重复性**可以用 MMP 曲线部分代理；**耐久性**需要结合 HR drift、decoupling 或 MHIT 模型；**韧性**需要叠加环境或主观量表。不要把 WKO/Intervals 的单一「durability 曲线」当成 Meixner 四构念的全部——那通常只是 fatigue 后 PD 下移的投影。
 
-![图1：耐力运动四构念概念图——定义、典型赛事与测量方向](/images/posts/durability-four-constructs/figure1_four_constructs_zh.png)
+![图1：耐力运动四构念概念图——定义、典型赛事与测量方向](/images/posts/durability-four-constructs/figure1_four_constructs_zh.webp)
 
 Meixner 等人（2025）在讨论部分列出四构念**不应混淆**的典型误判：把 repeatability 测成 fatigability（恢复窗口过长）；把 fresh FTP 当成 durability；把常温表现当成 resilience；把 Jones（2023）的 umbrella resilience 当成四个构念的替代品。论文呼吁运动专项化测试——马拉松的 decoupling 协议不能直接套到环赛，赛艇 heats 的 repeatability 窗口与公路赛进攻间隔不同。
 
@@ -137,9 +137,9 @@ Gallo 等人（2024）进一步显示：MHIT 在长时间骑行中的下移呈**
 
 Mateo-March 等人（2025）在职业车手场测中发现 durability 存在**性别差异**：同样累积做功下，男女功率衰减模式不同。教练在女子车队套用男子 kJ·kg⁻¹ 阈值时，需要保留安全边际，不能机械复制。
 
-![图2：马拉松耐久性三分组——decoupling 与完赛时间（Smyth 2022）](/images/posts/durability-four-constructs/figure5_marathon_decoupling_bar.png)
+![图2：马拉松耐久性三分组——decoupling 与完赛时间（Smyth 2022）](/images/posts/durability-four-constructs/figure5_marathon_decoupling_bar.webp)
 
-![图3：耐久性场测协议时间线——90 min 以上预负荷 + 复测](/images/posts/durability-four-constructs/figure3_durability_protocol_timeline.png)
+![图3：耐久性场测协议时间线——90 min 以上预负荷 + 复测](/images/posts/durability-four-constructs/figure3_durability_protocol_timeline.webp)
 
 **和疲劳性的边界**：耐久性看的是**连续、相对稳态**的副最大输出随时间下滑；中间没有「下车恢复」的窗口。一次 4 h 骑行后立刻做 5 min 全力，测的主要是耐久性；若中间插入 15 min 轻松骑再测，重复性成分就会混进来。
 
@@ -167,7 +167,7 @@ Muriel 等人（2022）用 20/30/40 kJ·kg⁻¹ 标准化预负荷，比较 MMP 
 
 Fatigability 驱动因素包括：代谢物积累（H⁺、Pi）、底物耗竭、神经肌肉传导效率下降、中枢疲劳。Black 等人（2017）在不同强度域内展示 cycling fatigue 的多因素性——没有单一「乳酸阈值」能解释所有衰减形态。
 
-![图4：预负荷强度对功率衰减的影响——Spragg 2024，n=14 职业车手](/images/posts/durability-four-constructs/figure2_fatigability_decline_bar.png)
+![图4：预负荷强度对功率衰减的影响——Spragg 2024，n=14 职业车手](/images/posts/durability-four-constructs/figure2_fatigability_decline_bar.webp)
 
 **和重复性的边界**：疲劳性测的是**任务内**衰减，不允许充分恢复。一个运动员可以在 3 h 连续骑行中功率衰减慢（低疲劳性），却在 10 min 恢复后仍无法复现 5 min 峰值（低重复性）。Meixner 原文强调：两者需要分开评估。Peeters 等人（2025）提醒：若 simulation 里 recovery 窗口过长，测到的其实是 repeatability 而非 fatigability——协议设计决定你读到哪块表盘。
 
@@ -248,7 +248,7 @@ Meixner Table 1 还列出典型表型对照：
 | 重复性 | 第三组/第一组 <92% | ≥95% 且 HR 恢复快 | 只练单次 5 min 峰值 |
 | 韧性 | 热环境衰减 >12% | 扰动下衰减 <8% | 忽略热/ hydration 备战 |
 
-![图5：四构念运动员画像雷达——案例 A/B 与均衡参考（教学示意）](/images/posts/durability-four-constructs/figure4_athlete_phenotype_radar.png)
+![图5：四构念运动员画像雷达——案例 A/B 与均衡参考（教学示意）](/images/posts/durability-four-constructs/figure4_athlete_phenotype_radar.webp)
 
 ---
 
