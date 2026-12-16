@@ -80,6 +80,7 @@ function main() {
 
   if (OBSIDIAN_MIRROR) {
     const mirrorPostsDir = path.join(OBSIDIAN_MIRROR, 'posts');
+    fs.rmSync(mirrorPostsDir, { recursive: true, force: true });
     fs.mkdirSync(mirrorPostsDir, { recursive: true });
     for (const relPath of collectFiles('src/content/posts')) {
       fs.copyFileSync(path.join(ROOT, relPath), path.join(mirrorPostsDir, path.basename(relPath)));

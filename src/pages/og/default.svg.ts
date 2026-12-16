@@ -9,8 +9,8 @@ export const GET: APIRoute = () => {
   <rect x="84" y="80" width="1028" height="466" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
   <text x="140" y="196" font-family="Georgia, 'Times New Roman', serif" font-size="68" fill="#000000">${SITE.title}</text>
   <line x1="140" y1="234" x2="1056" y2="234" stroke="#E5E4DC" stroke-width="2"/>
-  <text x="140" y="308" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" fill="#111111">研究、工程与耐力科学的公开手稿</text>
-  <text x="140" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" fill="#686868">Robot Learning · AI Engineering · Endurance Physiology</text>
+  <text x="140" y="308" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" fill="#111111">研究、工程与一手信源的公开手稿</text>
+  <text x="140" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" fill="#686868">Robot Learning · AI Engineering · Systems Research</text>
   <rect x="140" y="444" width="166" height="36" rx="3" fill="#FBD45B"/>
   <text x="158" y="469" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" fill="#111111">pi.sumulige.com</text>
 </svg>`;

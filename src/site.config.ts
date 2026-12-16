@@ -8,9 +8,9 @@ export const SITE = {
   brand: 'sumulige',
   symbol: 'π',
   title: 'sumulige (π)',
-  tagline: '研究、工程与耐力科学的公开手稿。',
+  tagline: '研究、工程与一手信源的公开手稿。',
   description:
-    'sumulige 的个人研究与写作站。记录机器人学习、AI 工具系统、运动生理与功率训练建模的一手实践与长期手稿。',
+    'sumulige 的个人研究与写作站。记录机器人学习、AI 工程系统与长期专题研究的一手实践手稿。',
   url: 'https://pi.sumulige.com',
   author: {
     name: 'sumulige',

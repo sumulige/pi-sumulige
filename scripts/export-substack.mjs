@@ -69,6 +69,7 @@ function main() {
     console.error(`Posts directory missing: ${POSTS_DIR}`);
     process.exit(1);
   }
+  fs.rmSync(OUT_DIR, { recursive: true, force: true });
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
   const files = fs

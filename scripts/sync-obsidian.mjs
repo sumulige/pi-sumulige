@@ -235,6 +235,7 @@ async function main() {
   }
 
   if (!DRY_RUN) {
+    fs.rmSync(POSTS_DIR, { recursive: true, force: true });
     fs.rmSync(IMAGES_DIR, { recursive: true, force: true });
     fs.mkdirSync(POSTS_DIR, { recursive: true });
     fs.mkdirSync(IMAGES_DIR, { recursive: true });
