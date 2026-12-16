@@ -9,6 +9,9 @@ export default defineConfig({
   site: 'https://pi.sumulige.com',
   output: 'static',
   trailingSlash: 'never',
+  build: {
+    format: 'file',
+  },
   integrations: [
     sitemap({
       changefreq: 'weekly',
