@@ -1,0 +1,261 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { formatArchivalDate, getPublishedPosts } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+const renderedPosts = await Promise.all(
+  posts.map(async (post) => {
+    const { Content, headings } = await render(post);
+    return { post, Content, headings: headings.filter((h) => h.depth === 2) };
+  })
+);
+const topics = Array.from(new Set(posts.map((p) => p.data.topic)));
+---
+
+<BaseLayout
+  title="Stream 流阅读"
+  description="按时间倒序无缝串读全部手稿与研究长文，支持全文沉浸流与精华速览流切换。"
+  canonicalPath="/stream"
+  showProgress={true}
+>
+  <div class="p-4 sm:p-6 md:p-12">
+    <div class="max-w-3xl mx-auto">
+      <SiteHeader wide={true} currentPath="/stream" />
+
+      <main>
+      <section class="mb-10 pb-6 border-b border-[#E5E4DC]">
+        <h1 class="font-serif-pi text-4xl sm:text-5xl leading-[1.16] tracking-[-0.02em] text-black mb-4">
+          Flow Reading Stream
+        </h1>
+        <p class="font-mono-pi text-xs leading-6 text-[#686868] mb-5">
+          连续流阅读视图：单页无缝衔接全部 {posts.length} 篇公开手稿，无需在列表与详情之间来回跳转。支持全文流与摘要流一键切换。
+        </p>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 font-mono-pi text-xs" id="stream-topic-filters">
+            <button
+              type="button"
+              data-topic="ALL"
+              class="px-2.5 py-1 border border-black bg-black text-[#F5F4EF] cursor-pointer"
+            >
+              全部 ({posts.length})
+            </button>
+            {
+              topics.map((topic) => (
+                <button
+                  type="button"
+                  data-topic={topic}
+                  class="px-2.5 py-1 border border-[#D4D3CB] bg-white/60 text-black hover:border-black cursor-pointer transition-colors"
+                >
+                  {topic}
+                </button>
+              ))
+            }
+          </div>
+
+          <div class="inline-flex border border-black font-mono-pi text-xs bg-white" role="group" aria-label="阅读模式">
+            <button
+              type="button"
+              id="mode-full"
+              class="px-3 py-1 bg-black text-[#F5F4EF] border-0 cursor-pointer"
+            >
+              全文沉浸流
+            </button>
+            <button
+              type="button"
+              id="mode-digest"
+              class="px-3 py-1 bg-white text-black border-0 cursor-pointer"
+            >
+              摘要速览流
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="relative">
+        <!-- Left gutter sticky rail of all stream posts -->
+        <aside
+          aria-label="Stream articles"
+          class="hidden xl:block xl:absolute xl:right-full xl:top-0 xl:bottom-0 xl:mr-10 xl:w-48"
+        >
+          <nav id="stream-rail" class="sticky top-10 max-h-[calc(100vh-5rem)] overflow-y-auto pi-scroll-thin pr-2">
+            <p class="font-mono-pi text-[11px] uppercase tracking-[0.06em] text-[#686868] mb-2.5 mt-0">
+              Stream Index
+            </p>
+            <ul class="list-none m-0 p-0 space-y-1">
+              {
+                posts.map((p) => (
+                  <li>
+                    <a
+                      href={`#stream-${p.id}`}
+                      data-stream-link={p.id}
+                      class="pi-toc-link"
+                    >
+                      {p.data.title}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        </aside>
+
+        <div id="stream-articles" class="space-y-16">
+          {
+            renderedPosts.map(({ post, Content, headings }, index) => (
+              <article
+                id={`stream-${post.id}`}
+                data-stream-id={post.id}
+                data-stream-topic={post.data.topic}
+                class="scroll-mt-8 pb-14 border-b border-black/15 last:border-b-0"
+              >
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3 font-mono-pi text-xs text-[#686868]">
+                  <span>
+                    #{String(index + 1).padStart(2, '0')} · {post.data.topic} · {post.data.readingMinutes ?? 5} min
+                  </span>
+                  <time datetime={post.data.date.toISOString().slice(0, 10)}>
+                    {formatArchivalDate(post.data.date)}
+                  </time>
+                </div>
+
+                <h2 class="font-serif-pi text-3xl sm:text-4xl leading-[1.2] tracking-[-0.015em] text-black text-balance mt-0 mb-3">
+                  <a href={`/posts/${post.id}`} class="text-black no-underline hover:underline underline-offset-4 decoration-1">
+                    {post.data.title}
+                  </a>
+                </h2>
+
+                <p class="font-sans-pi text-base leading-relaxed text-[#595959] mb-6">
+                  {post.data.summary}
+                </p>
+
+                <!-- Digest outline (shown in digest mode) -->
+                <div class="stream-digest hidden border border-[#D4D3CB] bg-white/60 p-4 mb-4">
+                  {headings.length > 0 && (
+                    <ol class="m-0 pl-5 font-mono-pi text-xs text-[#595959] space-y-1">
+                      {headings.slice(0, 8).map((h) => (
+                        <li>{h.text}</li>
+                      ))}
+                    </ol>
+                  )}
+                  <div class="mt-3 pt-2.5 border-t border-[#E5E4DC] flex items-center justify-between font-mono-pi text-xs">
+                    <a href={`/posts/${post.id}`} class="text-black underline underline-offset-4">
+                      打开独立阅读页 →
+                    </a>
+                    <button
+                      type="button"
+                      data-expand-single={post.id}
+                      class="bg-transparent border-0 p-0 text-[#595959] hover:text-black underline cursor-pointer font-mono-pi text-xs"
+                    >
+                      在此展开全文
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Full prose (shown in full flow mode by default) -->
+                <div class="stream-full prose-pi">
+                  <Content />
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+      </main>
+
+      <SiteFooter showNav={true} currentPath="/stream" />
+    </div>
+  </div>
+
+  <script>
+    function bindStreamPage() {
+      const container = document.getElementById('stream-articles');
+      const filtersEl = document.getElementById('stream-topic-filters');
+      const fullBtn = document.getElementById('mode-full');
+      const digestBtn = document.getElementById('mode-digest');
+      const rail = document.getElementById('stream-rail');
+      if (!container) return;
+
+      const articles = Array.from(container.querySelectorAll<HTMLElement>('article[data-stream-id]'));
+      const railLinks = rail ? Array.from(rail.querySelectorAll<HTMLAnchorElement>('a[data-stream-link]')) : [];
+
+      const setMode = (mode: 'full' | 'digest') => {
+        fullBtn?.classList.toggle('bg-black', mode === 'full');
+        fullBtn?.classList.toggle('text-[#F5F4EF]', mode === 'full');
+        fullBtn?.classList.toggle('bg-white', mode !== 'full');
+        fullBtn?.classList.toggle('text-black', mode !== 'full');
+
+        digestBtn?.classList.toggle('bg-black', mode === 'digest');
+        digestBtn?.classList.toggle('text-[#F5F4EF]', mode === 'digest');
+        digestBtn?.classList.toggle('bg-white', mode !== 'digest');
+        digestBtn?.classList.toggle('text-black', mode !== 'digest');
+
+        articles.forEach((art) => {
+          art.querySelector('.stream-full')?.classList.toggle('hidden', mode === 'digest');
+          art.querySelector('.stream-digest')?.classList.toggle('hidden', mode === 'full');
+        });
+      };
+
+      fullBtn?.addEventListener('click', () => setMode('full'));
+      digestBtn?.addEventListener('click', () => setMode('digest'));
+
+      container.querySelectorAll<HTMLButtonElement>('[data-expand-single]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.expandSingle;
+          const art = container.querySelector(`article[data-stream-id="${id}"]`);
+          art?.querySelector('.stream-full')?.classList.remove('hidden');
+          art?.querySelector('.stream-digest')?.classList.add('hidden');
+        });
+      });
+
+      filtersEl?.querySelectorAll<HTMLButtonElement>('button[data-topic]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const topic = btn.dataset.topic || 'ALL';
+          filtersEl.querySelectorAll<HTMLButtonElement>('button[data-topic]').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-black', active);
+            b.classList.toggle('text-[#F5F4EF]', active);
+            b.classList.toggle('border-black', active);
+            b.classList.toggle('bg-white/60', !active);
+            b.classList.toggle('text-black', !active);
+            b.classList.toggle('border-[#D4D3CB]', !active);
+          });
+          articles.forEach((art) => {
+            const match = topic === 'ALL' || art.dataset.streamTopic === topic;
+            art.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      let observer: IntersectionObserver | null = null;
+      if (articles.length > 0 && railLinks.length > 0) {
+        observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible.length > 0) {
+              const id = (visible[0].target as HTMLElement).dataset.streamId;
+              railLinks.forEach((l) => {
+                if (l.dataset.streamLink === id) l.setAttribute('aria-current', 'location');
+                else l.removeAttribute('aria-current');
+              });
+            }
+          },
+          { rootMargin: '-12% 0px -70% 0px', threshold: 0 }
+        );
+        articles.forEach((art) => observer?.observe(art));
+      }
+
+      document.addEventListener(
+        'astro:before-swap',
+        () => observer?.disconnect(),
+        { once: true }
+      );
+    }
+
+    document.addEventListener('astro:page-load', bindStreamPage);
+  </script>
+</BaseLayout>

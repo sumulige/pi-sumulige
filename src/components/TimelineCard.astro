@@ -1,0 +1,48 @@
+---
+import { formatArchivalDate, type PostEntry } from '../lib/posts';
+
+interface Props {
+  post: PostEntry;
+}
+
+const { post } = Astro.props;
+const { title, summary, date, tier, isNew, topic, readingMinutes } = post.data;
+
+const cardClass =
+  tier === 'flagship'
+    ? 'pi-card-flagship px-4 py-3.5'
+    : tier === 'featured'
+      ? 'pi-card-featured px-4 py-3.5'
+      : 'pi-card-note px-3 py-2.5';
+---
+
+<li class="pi-timeline-item">
+  <span class="pi-timeline-dot" aria-hidden="true"></span>
+  <a
+    href={`/posts/${post.id}`}
+    class:list={['block no-underline text-black group', cardClass]}
+  >
+    <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
+      <h2 class="font-mono-pi text-xs font-semibold leading-4 text-black tracking-[-0.01em] m-0">
+        {isNew && <span class="pi-badge-new mr-1.5">New</span>}
+        <span class="group-hover:underline underline-offset-4 decoration-1">{title}</span>
+      </h2>
+      <time
+        datetime={date.toISOString().slice(0, 10)}
+        class="font-mono-pi text-xs leading-4 text-[#686868] shrink-0"
+      >
+        {formatArchivalDate(date)}
+      </time>
+    </div>
+
+    <p class="mt-1.5 mb-0 font-mono-pi text-xs leading-[1.55] text-[#686868]">
+      {summary}
+    </p>
+
+    <div class="mt-2 flex items-center gap-2 font-mono-pi text-[11px] text-[#8A8982]">
+      <span>{topic}</span>
+      <span>·</span>
+      <span>{readingMinutes ?? 5} min</span>
+    </div>
+  </a>
+</li>

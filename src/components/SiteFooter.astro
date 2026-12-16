@@ -1,0 +1,44 @@
+---
+import { SITE } from '../site.config';
+
+interface Props {
+  showNav?: boolean;
+  currentPath?: string;
+}
+
+const { showNav = true, currentPath = '' } = Astro.props;
+---
+
+<footer class="zen-fade border-t border-black mt-14 py-6 flex flex-wrap items-center justify-between gap-4">
+  <div class="flex items-baseline gap-3">
+    <a href="/" class="font-serif-pi text-lg text-black no-underline hover:opacity-75 transition-opacity">
+      {SITE.title}
+    </a>
+    <span class="text-xs text-[#686868] font-mono-pi">pi.sumulige.com</span>
+  </div>
+
+  {
+    showNav && (
+      <div class="flex flex-wrap items-center gap-4 text-xs font-mono-pi">
+        <a href="/" class="pi-nav-link" aria-current={currentPath === '/' ? 'page' : undefined}>
+          Home
+        </a>
+        <a href="/stream" class="pi-nav-link" aria-current={currentPath.startsWith('/stream') ? 'page' : undefined}>
+          Stream
+        </a>
+        <a href="/research" class="pi-nav-link" aria-current={currentPath.startsWith('/research') ? 'page' : undefined}>
+          Research
+        </a>
+        <a href="/rss.xml" class="pi-nav-link">
+          RSS
+        </a>
+        <a href="/llms.txt" class="pi-nav-link">
+          llms.txt
+        </a>
+        <a href={SITE.author.github} target="_blank" rel="noopener noreferrer" class="pi-nav-link">
+          GitHub
+        </a>
+      </div>
+    )
+  }
+</footer>

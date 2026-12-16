@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import TimelineCard from '../components/TimelineCard.astro';
+import { SITE } from '../site.config';
+import { getPublishedPosts } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+
+const homeJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.title,
+    url: SITE.url,
+    description: SITE.description,
+    inLanguage: SITE.locale,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE.url}/research?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: SITE.author.name,
+    url: SITE.url,
+    sameAs: [SITE.author.github, SITE.author.mainSite, ...(SITE.author.substack ? [SITE.author.substack] : [])],
+  },
+];
+---
+
+<BaseLayout
+  title={SITE.title}
+  description={SITE.description}
+  canonicalPath="/"
+  ogType="website"
+  ogImage="/og/default.svg"
+  jsonLd={homeJsonLd}
+>
+  <div class="p-4 sm:p-6 md:p-12">
+    <div class="max-w-xl">
+      <SiteHeader currentPath="/" />
+
+      <main>
+        <section aria-label="Introduction" class="mt-8 mb-8">
+          <p class="font-mono-pi text-sm leading-6 text-black m-0">
+            {SITE.brand} (<span class="font-serif-pi text-[15px]">{SITE.symbol}</span>) 是我的个人研究笔记与长文归档。内容覆盖机器人学习、AI 工程系统、运动生理学与耐力功率建模，以一手信源和可复现实践为底座。
+          </p>
+          <p class="mt-4 mb-0 font-mono-pi text-sm leading-6 text-[#686868]">
+            连续阅读全部手稿：
+            <a
+              href="/stream"
+              class="text-black underline underline-offset-4 decoration-1 hover:decoration-2"
+            >
+              进入流阅读模式 →
+            </a>
+            <span class="mx-2 text-[#C0BDAD]">/</span>
+            <a
+              href="/rss.xml"
+              class="text-[#595959] underline underline-offset-4 decoration-1 hover:text-black hover:decoration-2"
+            >
+              RSS 订阅
+            </a>
+          </p>
+        </section>
+
+        <section aria-label="Published Timeline" class="mt-8">
+          <ol class="pi-timeline list-none m-0 space-y-4">
+            {posts.map((post) => <TimelineCard post={post} />)}
+          </ol>
+        </section>
+      </main>
+
+      <SiteFooter showNav={true} currentPath="/" />
+    </div>
+  </div>
+</BaseLayout>

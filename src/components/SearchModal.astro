@@ -1,0 +1,244 @@
+---
+// Instant zero-latency archival search modal backed by /search-index.json
+---
+
+<div
+  id="pi-search-backdrop"
+  class="fixed inset-0 z-70 hidden items-start justify-center bg-[#F5F4EF]/88 backdrop-blur-[3px] px-4 pt-[12vh]"
+  role="dialog"
+  aria-modal="true"
+  aria-label="站内全文搜索"
+>
+  <div
+    class="w-full max-w-xl bg-white border border-black shadow-[5px_5px_0px_#000000] overflow-hidden"
+    id="pi-search-panel"
+  >
+    <div class="flex items-center border-b border-[#E5E4DC] px-4 py-3 gap-3">
+      <span class="font-mono-pi text-xs text-[#686868] select-none">&gt;</span>
+      <input
+        id="pi-search-input"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="搜索标题、正文、主题或标签… (↑↓ 选择，Enter 打开)"
+        class="w-full bg-transparent text-sm font-mono-pi text-black placeholder:text-[#8A8982] focus:outline-none"
+      />
+      <kbd class="font-mono-pi text-[10px] text-[#686868] border border-[#D4D3CB] px-1.5 py-0.5 rounded-[2px]">
+        ESC
+      </kbd>
+    </div>
+
+    <div
+      id="pi-search-results"
+      class="max-h-[55vh] overflow-y-auto pi-scroll-thin divide-y divide-[#E5E4DC]"
+    >
+      <div class="px-4 py-5 text-xs font-mono-pi text-[#686868]">
+        输入关键词即时检索全部公开手稿与研究笔记。
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between px-4 py-2 bg-[#F5F4EF] border-t border-[#E5E4DC] text-[11px] font-mono-pi text-[#686868]">
+      <span>⌘K 搜索 · j/k 跳节 · f 专注阅读</span>
+      <a href="/stream" class="underline underline-offset-4 hover:text-black">进入连续流阅读 →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  interface SearchItem {
+    slug: string;
+    title: string;
+    summary: string;
+    topic: string;
+    tags: string[];
+    date: string;
+    tier: string;
+    readingMinutes: number;
+    excerpt: string;
+  }
+
+  let searchIndexCache: SearchItem[] | null = null;
+  let activeIdx = 0;
+
+  async function loadSearchIndex(): Promise<SearchItem[]> {
+    if (searchIndexCache) return searchIndexCache;
+    try {
+      const res = await fetch('/search-index.json');
+      if (!res.ok) return [];
+      searchIndexCache = await res.json();
+      return searchIndexCache ?? [];
+    } catch {
+      return [];
+    }
+  }
+
+  function escapeHtml(str: string): string {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function buildSnippet(text: string, query: string): string {
+    if (!query) return escapeHtml(text.slice(0, 110));
+    const lower = text.toLowerCase();
+    const pos = lower.indexOf(query.toLowerCase());
+    if (pos === -1) return escapeHtml(text.slice(0, 110));
+    const start = Math.max(0, pos - 34);
+    const end = Math.min(text.length, pos + query.length + 68);
+    const slice = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+    const re = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+    return escapeHtml(slice).replace(re, '<mark class="bg-[#FBD45B] text-black px-0.5">$1</mark>');
+  }
+
+  function bindSearchModal() {
+    const backdrop = document.getElementById('pi-search-backdrop');
+    const panel = document.getElementById('pi-search-panel');
+    const input = document.getElementById('pi-search-input') as HTMLInputElement | null;
+    const resultsEl = document.getElementById('pi-search-results');
+    if (!backdrop || !panel || !input || !resultsEl) return;
+
+    let currentMatches: SearchItem[] = [];
+
+    const renderList = (items: SearchItem[], query: string) => {
+      currentMatches = items;
+      activeIdx = 0;
+      if (items.length === 0) {
+        resultsEl.innerHTML = `<div class="px-4 py-6 text-xs font-mono-pi text-[#686868]">未找到与 “${escapeHtml(query)}” 匹配的内容。</div>`;
+        return;
+      }
+      resultsEl.innerHTML = items
+        .map((item, i) => {
+          const snippet = buildSnippet(item.summary + ' ' + item.excerpt, query);
+          return `
+            <a
+              href="/posts/${item.slug}"
+              data-search-idx="${i}"
+              class="block px-4 py-3 no-underline transition-colors ${i === 0 ? 'bg-[#EBEAE5]' : 'bg-white hover:bg-[#F5F4EF]'}"
+            >
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="font-mono-pi text-xs font-semibold text-black">${escapeHtml(item.title)}</span>
+                <span class="font-mono-pi text-[11px] text-[#686868] shrink-0">${escapeHtml(item.date)}</span>
+              </div>
+              <p class="mt-1 text-xs font-sans-pi text-[#595959] leading-relaxed">${snippet}</p>
+              <div class="mt-1.5 flex items-center gap-2 text-[10px] font-mono-pi text-[#686868]">
+                <span>${escapeHtml(item.topic)}</span>
+                <span>·</span>
+                <span>${item.readingMinutes} min read</span>
+              </div>
+            </a>
+          `;
+        })
+        .join('');
+    };
+
+    const updateSelection = () => {
+      const links = resultsEl.querySelectorAll<HTMLAnchorElement>('a[data-search-idx]');
+      links.forEach((el, i) => {
+        el.classList.toggle('bg-[#EBEAE5]', i === activeIdx);
+        el.classList.toggle('bg-white', i !== activeIdx);
+        if (i === activeIdx) el.scrollIntoView({ block: 'nearest' });
+      });
+    };
+
+    const runQuery = async (q: string) => {
+      const data = await loadSearchIndex();
+      const trimmed = q.trim().toLowerCase();
+      if (!trimmed) {
+        renderList(data.slice(0, 8), '');
+        return;
+      }
+      const tokens = trimmed.split(/\s+/).filter(Boolean);
+      const scored = data
+        .map((item) => {
+          const hayTitle = item.title.toLowerCase();
+          const hayMeta = `${item.topic} ${item.tags.join(' ')} ${item.summary}`.toLowerCase();
+          const hayBody = item.excerpt.toLowerCase();
+          let score = 0;
+          for (const t of tokens) {
+            if (hayTitle.includes(t)) score += 10;
+            else if (hayMeta.includes(t)) score += 5;
+            else if (hayBody.includes(t)) score += 2;
+            else return null;
+          }
+          return { item, score };
+        })
+        .filter((x): x is { item: SearchItem; score: number } => x !== null)
+        .sort((a, b) => b.score - a.score)
+        .map((x) => x.item);
+      renderList(scored.slice(0, 12), trimmed);
+    };
+
+    const openModal = () => {
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+      input.value = '';
+      runQuery('');
+      requestAnimationFrame(() => input.focus());
+    };
+
+    const closeModal = () => {
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    };
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openModal);
+    });
+
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+
+    input.addEventListener('input', () => {
+      runQuery(input.value);
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (currentMatches.length) {
+          activeIdx = (activeIdx + 1) % currentMatches.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (currentMatches.length) {
+          activeIdx = (activeIdx - 1 + currentMatches.length) % currentMatches.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && currentMatches[activeIdx]) {
+        e.preventDefault();
+        const target = `/posts/${currentMatches[activeIdx].slug}`;
+        closeModal();
+        window.location.href = target;
+      } else if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    const onGlobalKeydown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('hidden')) openModal();
+        else closeModal();
+        return;
+      }
+      if (e.key === 'Escape' && !backdrop.classList.contains('hidden')) {
+        closeModal();
+      }
+    };
+
+    window.addEventListener('keydown', onGlobalKeydown);
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        window.removeEventListener('keydown', onGlobalKeydown);
+      },
+      { once: true }
+    );
+  }
+
+  document.addEventListener('astro:page-load', bindSearchModal);
+</script>

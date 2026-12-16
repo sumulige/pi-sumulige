@@ -1,0 +1,24 @@
+{
+  "obsidianVault": "~/Documents/sumulige",
+  "obsidianBackupMirror": "~/Documents/sumulige/归档/pi-sumulige-backup",
+  "publishScanDirs": [
+    "~/Documents/sumulige/工作区/Artice",
+    "~/Documents/sumulige/输出",
+    "~/Documents/sumulige/归档/Substack"
+  ],
+  "publishFrontmatterKey": "publish",
+  "curatedEntries": [
+    {
+      "slug": "example-post",
+      "source": "~/Documents/sumulige/输出/example.md",
+      "title": "Example Manuscript",
+      "summary": "Short archival summary.",
+      "date": "2026-12-17",
+      "tier": "flagship",
+      "category": "research",
+      "topic": "研究",
+      "tags": ["Research"],
+      "isNew": true
+    }
+  ]
+}

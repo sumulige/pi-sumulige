@@ -1,0 +1,55 @@
+---
+import { SITE } from '../site.config';
+
+interface Props {
+  wide?: boolean;
+  currentPath: string;
+}
+
+const { wide = false, currentPath } = Astro.props;
+
+function isCurrent(href: string, matchPrefix?: string): boolean {
+  if (href === '/') return currentPath === '/' || currentPath === '';
+  if (matchPrefix) return currentPath.startsWith(matchPrefix);
+  return currentPath === href;
+}
+---
+
+<header
+  class:list={[
+    'zen-fade flex flex-wrap items-baseline justify-between gap-4',
+    wide ? 'mb-14 md:mb-16' : 'mb-8',
+  ]}
+>
+  <a
+    href="/"
+    class="font-serif-pi text-[30px] leading-[36px] tracking-[-0.015em] text-black no-underline hover:opacity-80 transition-opacity"
+    aria-label={SITE.title}
+  >
+    {SITE.brand} <span class="font-serif-pi">({SITE.symbol})</span>
+  </a>
+
+  <nav aria-label="Primary" class="flex items-center gap-5 text-sm font-mono-pi">
+    {
+      SITE.nav.map((item) => (
+        <a
+          href={item.href}
+          class="pi-nav-link"
+          aria-current={isCurrent(item.href, item.matchPrefix) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))
+    }
+    <button
+      type="button"
+      data-open-search
+      aria-label="搜索全站内容 (Command+K)"
+      class="inline-flex items-center gap-1.5 text-xs text-[#686868] hover:text-black transition-colors cursor-pointer bg-transparent border-0 p-0 font-mono-pi"
+    >
+      <span class="border border-[#D4D3CB] bg-white/60 px-1.5 py-0.5 rounded-[2px] text-[11px] leading-none">
+        ⌘K
+      </span>
+    </button>
+  </nav>
+</header>

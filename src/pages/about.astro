@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { SITE } from '../site.config';
+---
+
+<BaseLayout
+  title="About & Publishing Pipeline"
+  description="关于 sumulige (π) 的写作定位，以及基于 Obsidian、GitHub、Substack 与 Cloudflare Workers 的单一真源发布与备份体系。"
+  canonicalPath="/about"
+>
+  <div class="p-4 sm:p-6 md:p-12">
+    <div class="max-w-2xl">
+      <SiteHeader currentPath="/about" />
+
+      <main class="mt-8">
+        <h1 class="font-serif-pi text-4xl leading-tight text-black mb-6">
+          About {SITE.title}
+        </h1>
+
+        <div class="prose-pi">
+          <p>
+            这里是 <strong>sumulige</strong> 的个人公开手稿站，域名为 <code>pi.sumulige.com</code>。站内聚焦三条长期主线：机器人学习与 AI 工程系统、耐力运动生理与功率建模、以及可复现的研究工作流。
+          </p>
+
+          <h2>单一真源发布与备份架构</h2>
+          <p>
+            本站以纯文本 Markdown 作为单一真源（Single Source of Truth），打通本地知识库、代码托管、边缘发布与长文订阅四条链路：
+          </p>
+
+          <ul>
+            <li>
+              <strong>Obsidian 写作源</strong>：本地 Vault 保持原样只读，通过 <code>pnpm run sync:obsidian</code> 同步白名单或带 <code>publish: true</code> 标记的笔记，自动搬运配图并解析双链。
+            </li>
+            <li>
+              <strong>GitHub 版本控制与定期备份</strong>：全部公开文稿与资源入库 GitHub；<code>main</code> 分支触发自动检查、构建并部署至 Cloudflare Workers；每周定时执行 <code>pnpm run backup:snapshot</code> 生成带 SHA-256 校验清单的离线快照。
+            </li>
+            <li>
+              <strong>Cloudflare Workers Static Assets</strong>：静态预渲染输出直出全球边缘节点，绑定 <code>pi.sumulige.com</code> 自定义域名，并开启结构化日志与链路追踪。
+            </li>
+            <li>
+              <strong>Substack 发布与双向备份</strong>：支持 <code>pnpm run export:substack</code> 一键生成 Substack 编辑器兼容 HTML 与富文本剪贴板，同时通过 <code>pnpm run import:substack</code> 从 Substack RSS 或官方全量 Export ZIP 反向归档至本地与 Obsidian。
+            </li>
+          </ul>
+
+          <h2>机器可读与订阅入口</h2>
+          <ul>
+            <li>全文 RSS Feed：<a href="/rss.xml">https://pi.sumulige.com/rss.xml</a></li>
+            <li>Sitemap 索引：<a href="/sitemap-index.xml">https://pi.sumulige.com/sitemap-index.xml</a></li>
+            <li>AI 索引清单：<a href="/llms.txt">https://pi.sumulige.com/llms.txt</a></li>
+            <li>GitHub：<a href={SITE.author.github} target="_blank" rel="noopener noreferrer">{SITE.author.github}</a></li>
+          </ul>
+        </div>
+      </main>
+
+      <SiteFooter showNav={true} currentPath="/about" />
+    </div>
+  </div>
+</BaseLayout>
