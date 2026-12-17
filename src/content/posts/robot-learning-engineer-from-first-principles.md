@@ -10,7 +10,7 @@ tags:
   - Sim-to-Real
   - VLA
   - Controls
-isNew: true
+isNew: false
 draft: false
 readingMinutes: 51
 wordCount: 16829

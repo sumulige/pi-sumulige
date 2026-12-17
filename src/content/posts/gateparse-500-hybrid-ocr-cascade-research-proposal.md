@@ -4,7 +4,7 @@ summary: >-
   在 100 本真实跨领域书籍的 500 页样本上完成四路线 GPU OCR
   实测与独立审计后，本文从系统、评测与学术三个维度复盘聚合高分掩盖下的长尾失控、PDF 图层背离、渲染验证器误杀与科学图表漂移，并提出 GateParse
   分层门禁架构与面向发表的完整研究方案。
-date: Thu Dec 17
+date: '2026-12-17'
 tier: flagship
 category: research
 topic: 文档智能与OCR

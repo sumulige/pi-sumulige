@@ -1,18 +1,63 @@
 {
-  "createdAt": "2026-12-16T17:14:49.655Z",
-  "archive": "backups/pi-sumulige-backup-20261216T171449Z.zip",
-  "totalFiles": 7,
-  "totalBytes": 283575,
+  "createdAt": "2026-12-17T17:48:52.615Z",
+  "archive": "backups/pi-sumulige-backup-20261217T174852Z.zip",
+  "totalFiles": 18,
+  "totalBytes": 920236,
   "files": [
     {
+      "path": "src/content/posts/gateparse-500-hybrid-ocr-cascade-research-proposal.md",
+      "bytes": 62433,
+      "sha256": "123566dea5f26b30"
+    },
+    {
       "path": "src/content/posts/robot-learning-engineer-from-first-principles.md",
-      "bytes": 88954,
-      "sha256": "593f3c03994967b4"
+      "bytes": 88955,
+      "sha256": "0bf4d6488bdaa4e3"
+    },
+    {
+      "path": "src/content/posts/robot-learning-faster-playbook.md",
+      "bytes": 22929,
+      "sha256": "217afad46cbad353"
+    },
+    {
+      "path": "public/images/posts/gateparse-500-hybrid-ocr-cascade-research-proposal/fig1_pareto_throughput_quality.webp",
+      "bytes": 72702,
+      "sha256": "78f73b017d18a8a4"
+    },
+    {
+      "path": "public/images/posts/gateparse-500-hybrid-ocr-cascade-research-proposal/fig2_profile_ned_heatmap.webp",
+      "bytes": 62214,
+      "sha256": "aeed1a3ad60e94ff"
+    },
+    {
+      "path": "public/images/posts/gateparse-500-hybrid-ocr-cascade-research-proposal/fig3_jev_calibration_roc_sweep.webp",
+      "bytes": 75684,
+      "sha256": "4ef5db08ba150233"
+    },
+    {
+      "path": "public/images/posts/gateparse-500-hybrid-ocr-cascade-research-proposal/fig4_route_d_table_falsification.webp",
+      "bytes": 61356,
+      "sha256": "2030b9d5cde449d1"
+    },
+    {
+      "path": "public/images/posts/gateparse-500-hybrid-ocr-cascade-research-proposal/fig5_figures40_and_ar_vs_ctc.webp",
+      "bytes": 90862,
+      "sha256": "88a04b3a291c39b9"
+    },
+    {
+      "path": "exports/substack/gateparse-500-hybrid-ocr-cascade-research-proposal.html",
+      "bytes": 76425,
+      "sha256": "2f05c9a1f63d3286"
+    },
+    {
+      "path": "exports/substack/gateparse-500-hybrid-ocr-cascade-research-proposal.md",
+      "bytes": 61028,
+      "sha256": "e27de6d7528c2d22"
     },
     {
       "path": "exports/substack/index.json",
-      "bytes": 539,
-      "sha256": "705bea921124f417"
+      "bytes": 1474,
+      "sha256": "e8ac3e52e828e5f6"
     },
     {
       "path": "exports/substack/robot-learning-engineer-from-first-principles.html",
@@ -23,6 +68,16 @@
       "path": "exports/substack/robot-learning-engineer-from-first-principles.md",
       "bytes": 87220,
       "sha256": "48b92e39aa114a5c"
+    },
+    {
+      "path": "exports/substack/robot-learning-faster-playbook.html",
+      "bytes": 27323,
+      "sha256": "9bc7e2277ac37b72"
+    },
+    {
+      "path": "exports/substack/robot-learning-faster-playbook.md",
+      "bytes": 22769,
+      "sha256": "e9dc89ccebde263c"
     },
     {
       "path": "src/site.config.ts",

@@ -19,6 +19,17 @@ const args = new Set(process.argv.slice(2));
 const DRY_RUN = args.has('--dry-run');
 const SCAN_VAULT = !args.has('--curated-only');
 
+function formatDateIso(value) {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return value.toISOString().slice(0, 10);
+  }
+  const str = String(value || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(str)) return str.slice(0, 10);
+  const parsed = new Date(str);
+  if (!Number.isNaN(parsed.getTime())) return parsed.toISOString().slice(0, 10);
+  return new Date().toISOString().slice(0, 10);
+}
+
 function slugify(input) {
   const cleaned = input
     .toLowerCase()
@@ -195,7 +206,7 @@ function scanPublishFlaggedNotes(dirs, publishKey, existingSources) {
               source: fullPath,
               title: parsed.data.title || baseName,
               summary: parsed.data.summary || parsed.data.description || '',
-              date: parsed.data.date || fs.statSync(fullPath).mtime.toISOString().slice(0, 10),
+              date: formatDateIso(parsed.data.date || fs.statSync(fullPath).mtime),
               tier: parsed.data.tier || 'note',
               category: parsed.data.category || 'notes',
               topic: parsed.data.topic || '笔记',
@@ -281,7 +292,7 @@ async function main() {
     const frontmatter = {
       title: item.title || parsed.data?.title || item.slug,
       summary,
-      date: String(item.date || parsed.data?.date || new Date().toISOString().slice(0, 10)).slice(0, 10),
+      date: formatDateIso(item.date || parsed.data?.date || new Date()),
       tier: item.tier || 'note',
       category: item.category || 'essay',
       topic: item.topic || '随笔',
